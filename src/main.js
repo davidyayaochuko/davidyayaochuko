@@ -1,5 +1,4 @@
-import { archive, essays, products, profile, social, teaching, timeline } from "./content.js";
-import { skills } from "./skills.js";
+import { lagosNow, pathOf, viewFor } from "./views.js";
 
 const app = document.querySelector("#app");
 const progress = document.querySelector("#progress");
@@ -8,238 +7,58 @@ const navToggle = document.querySelector(".nav-toggle");
 let writingFilter = "all";
 let clockTimer = 0;
 
-const filters = ["All", "Products", "Teaching", "Archive"];
-
-function pathOf() {
-  const path = location.pathname.replace(/\/+$/, "") || "/";
-  return path;
-}
-
-function readingMinutes(essay) {
-  const words = essay.body
-    .map((block) => (block.p || block.h || "").replace(/<[^>]+>/g, ""))
-    .join(" ")
-    .trim()
-    .split(/\s+/).length;
-  return Math.max(1, Math.round(words / 200));
-}
-
-function lagosNow() {
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Africa/Lagos",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(new Date());
-}
-
-function item(entry) {
-  const tags = (entry.tags || [])
-    .map((tag) => `<span class="tag">${tag}</span>`)
-    .join("");
-  return `
-    <article class="item reveal">
-      <div class="num">${entry.num}</div>
-      <div>
-        <div class="year">${entry.year}</div>
-        <h3>${entry.name}</h3>
-        <p>${entry.body}</p>
-        ${tags ? `<div class="tags">${tags}</div>` : ""}
-        <p class="visit"><a href="${entry.href}" target="_blank" rel="noreferrer">${entry.label}</a></p>
-      </div>
-    </article>`;
-}
-
-function piece(entry, href) {
-  const external = href.startsWith("http");
-  return `
-    <a class="piece reveal" href="${href}" ${external ? 'target="_blank" rel="noreferrer"' : ""}>
-      <div>
-        <h3>${entry.title}</h3>
-        <p>${entry.dek}</p>
-      </div>
-      <div class="piece-meta">
-        <span>${entry.date}</span>
-        ${entry.source ? `<span>${entry.source}</span>` : ""}
-      </div>
-    </a>`;
-}
-
-function home() {
-  return {
-    title: "David Ochuko Yaya, CTO & technical co-founder",
-    html: `
-      <div class="wrap wide">
-        <header class="hero">
-          <div>
-            <p class="kicker">Lagos · <time data-clock>${lagosNow()}</time> · ${profile.role}</p>
-            <h1>I build hard products and keep them standing.</h1>
-            <p class="lede">
-              I own technology direction and engineering delivery at Netan Technologies.
-              The same judgment shows up in three products people can use, statement intelligence,
-              a trust-first marketplace, and market-to-doorstep commerce, and in the rooms where I teach cloud and DevOps.
-            </p>
-            <div class="meta-row">
-              <span>Netan Technologies</span>
-              <span>Spendprofile · Bidoro · Ojarun</span>
-              <span>Open to Founding CTO / Head of Engineering</span>
-            </div>
-          </div>
-          <figure class="portrait">
-            <img src="/portrait.jpg?v=2" alt="David Ochuko Yaya" width="1024" height="965" />
-            <figcaption>David Ochuko Yaya · Lagos</figcaption>
-          </figure>
-        </header>
-
-        <section class="roles" aria-label="How I work">
-          <article class="role reveal">
-            <div class="num">01</div>
-            <h2>The engineer</h2>
-            <p>Nine years from frontline IT into multi-cloud platforms. Kubernetes, Terraform, and the unglamorous work of uptime, cost, and least privilege.</p>
-          </article>
-          <article class="role reveal">
-            <div class="num">02</div>
-            <h2>The founder</h2>
-            <p>Technical co-founder on products with a real constraint: honest numbers, safe trade, or a market run you should not have to make yourself.</p>
-          </article>
-          <article class="role reveal">
-            <div class="num">03</div>
-            <h2>The mentor</h2>
-            <p>I teach the path I walked. Cloud and DevOps cohorts at Thrive Africa and MEQuest, and a community I built so people can get unstuck together.</p>
-          </article>
-        </section>
-
-        <section class="block" id="work">
-          <h2>Three products in market</h2>
-          <p class="sub">Each one is a constraint, not a feature list.</p>
-          ${products.map(item).join("")}
-        </section>
-
-        <section class="block" id="teaching">
-          <h2>Where I teach</h2>
-          <p class="sub">Mentorship is part of the job, not a side hobby.</p>
-          ${teaching.map(item).join("")}
-        </section>
-
-        <section class="block" id="notes">
-          <h2>Selected writing</h2>
-          <p class="sub">Notes on trust, platforms, and the decisions behind the products.</p>
-          <div class="writing-list">
-            ${essays.map((essay) => piece({ ...essay, dek: essay.homeDek }, `/writing/${essay.slug}`)).join("")}
-          </div>
-          <p class="more"><a href="/writing">All writing</a></p>
-        </section>
-
-        <section class="block" id="path">
-          <h2>The path</h2>
-          <p class="sub">Operator first. Then the platforms. Then the products.</p>
-          <ul class="timeline">
-            ${timeline.map((row) => `
-              <li class="reveal">
-                <div class="year">${row.year}</div>
-                <div>
-                  <strong>${row.title}</strong>
-                  <div class="where">${row.where}</div>
-                </div>
-              </li>`).join("")}
-          </ul>
-        </section>
-
-        <section class="block skills-block" id="skills">
-          <p class="kicker">skills.md</p>
-          <h2>The stack I actually run.</h2>
-          <p class="sub">Clouds, platforms, and the unglamorous tools that keep a product standing.</p>
-          <div class="skills" aria-label="Tools and platforms">
-            ${skills.map((skill) => `
-              <div class="skill reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${skill.path}"/></svg>
-                <span>${skill.name}</span>
-              </div>`).join("")}
-          </div>
-        </section>
-
-        <section class="talk" id="talk">
-          <h2>Let’s talk.</h2>
-          <p>I’m the CTO at Netan, and I still sit with students who are opening a cloud console for the first time. If you are building something that has to be trusted, or you want a founding technology lead, write to me.</p>
-          <p>
-            <a href="mailto:${profile.email}">${profile.email}</a>
-            <button class="copy" type="button" data-copy="${profile.email}">Copy</button>
-            <br />${profile.place} · remote-friendly
-          </p>
-          <div class="links">
-            ${social.map((link) => `<a href="${link.href}" target="_blank" rel="noreferrer">${link.label}</a>`).join("")}
-          </div>
-        </section>
-      </div>`,
+function setMeta(view) {
+  document.title = view.title;
+  const ensure = (selector, create) => {
+    let node = document.head.querySelector(selector);
+    if (!node) {
+      node = create();
+      document.head.appendChild(node);
+    }
+    return node;
   };
-}
 
-function writingIndex() {
-  const local = essays.filter((essay) => writingFilter === "all" || writingFilter === essay.topic.toLowerCase());
-  const saved = archive.filter((essay) => writingFilter === "all" || writingFilter === "archive");
-  const rows = [
-    ...local.map((essay) => piece(essay, `/writing/${essay.slug}`)),
-    ...saved.map((essay) => piece(essay, essay.href)),
-  ].join("");
+  ensure('meta[name="description"]', () => {
+    const meta = document.createElement("meta");
+    meta.setAttribute("name", "description");
+    return meta;
+  }).setAttribute("content", view.description);
 
-  return {
-    title: "Writing, David Ochuko Yaya",
-    html: `
-      <div class="wrap">
-        <p class="kicker">Writing</p>
-        <h1>Notes on trust, platforms, and shipping.</h1>
-        <p class="lede">Longer pieces on the products I am building and the habits I teach. Shorter DevOps essays still live on Medium.</p>
-        <div class="filters" role="tablist" aria-label="Filter writing">
-          ${filters.map((name) => {
-            const id = name.toLowerCase();
-            const selected = (writingFilter === "all" ? "all" : writingFilter) === id;
-            return `<button type="button" role="tab" data-filter="${id}" aria-selected="${selected}">${name}</button>`;
-          }).join("")}
-        </div>
-        <div class="writing-list">
-          ${rows || `<p class="empty">Nothing in this shelf yet.</p>`}
-        </div>
-      </div>`,
-  };
-}
+  ensure('link[rel="canonical"]', () => {
+    const link = document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    return link;
+  }).setAttribute("href", `https://davidyayaochuko.com${view.path === "/" ? "/" : view.path === "/404" ? "/404" : view.path}`);
 
-function essayPage(essay) {
-  const index = essays.findIndex((item) => item.slug === essay.slug);
-  const next = essays[(index + 1) % essays.length];
-  return {
-    title: `${essay.title}, David Ochuko Yaya`,
-    html: `
-      <article class="essay">
-        <p class="kicker">${essay.kicker}</p>
-        <h1>${essay.title}</h1>
-        <p class="by">${essay.date} · ${profile.name} · ${readingMinutes(essay)} min read</p>
-        ${essay.body.map((block) => block.h ? `<h2>${block.h}</h2>` : `<p>${block.p}</p>`).join("")}
-        <div class="essay-nav">
-          <a href="/writing">All writing</a>
-          <a href="/writing/${next.slug}">Next · ${next.title}</a>
-        </div>
-      </article>`,
-  };
-}
+  const pairs = [
+    ["property", "og:title", view.title],
+    ["property", "og:description", view.description],
+    ["property", "og:url", `https://davidyayaochuko.com${view.path === "/" ? "/" : view.path}`],
+    ["property", "og:type", view.path.startsWith("/writing/") ? "article" : "website"],
+    ["property", "og:image", "https://davidyayaochuko.com/og.jpg"],
+    ["property", "og:image:width", "1200"],
+    ["property", "og:image:height", "630"],
+    ["property", "og:image:alt", "David Ochuko Yaya, CTO, Netan Technologies and Founder of Bidoro"],
+    ["name", "twitter:card", "summary_large_image"],
+    ["name", "twitter:title", view.title],
+    ["name", "twitter:description", view.description],
+    ["name", "twitter:image", "https://davidyayaochuko.com/og.jpg"],
+  ];
+  for (const [attr, key, value] of pairs) {
+    ensure(`meta[${attr}="${key}"]`, () => {
+      const meta = document.createElement("meta");
+      meta.setAttribute(attr, key);
+      return meta;
+    }).setAttribute("content", value);
+  }
 
-function missing() {
-  return {
-    title: "Not found, David Ochuko Yaya",
-    html: `
-      <div class="wrap">
-        <p class="kicker">404</p>
-        <h1>That page is not here.</h1>
-        <p class="lede"><a href="/">Back home</a> · <a href="/writing">Writing</a></p>
-      </div>`,
-  };
-}
-
-function viewFor(path) {
-  if (path === "/") return home();
-  if (path === "/writing") return writingIndex();
-  const essay = essays.find((item) => path === `/writing/${item.slug}`);
-  if (essay) return essayPage(essay);
-  return missing();
+  document.head.querySelectorAll('script[type="application/ld+json"]').forEach((node) => node.remove());
+  for (const node of view.jsonLd || []) {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(node);
+    document.head.appendChild(script);
+  }
 }
 
 function setNav(path) {
@@ -248,6 +67,7 @@ function setNav(path) {
     const key = link.dataset.nav;
     let current = false;
     if (path.startsWith("/writing")) current = key === "writing";
+    else if (path.startsWith("/publications")) current = key === "publications";
     else if (path === "/" && (hash === "work" || hash === "teaching" || hash === "skills" || hash === "talk")) current = key === hash;
     if (current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -255,7 +75,7 @@ function setNav(path) {
 }
 
 function spy() {
-  if (pathOf() !== "/") return;
+  if (pathOf(location.pathname) !== "/") return;
   const sections = ["work", "teaching", "skills", "talk"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -266,7 +86,7 @@ function spy() {
   }
   document.querySelectorAll(".nav-links a").forEach((link) => {
     const key = link.dataset.nav;
-    if (key === "writing") {
+    if (key === "writing" || key === "publications") {
       link.removeAttribute("aria-current");
       return;
     }
@@ -296,15 +116,33 @@ function reveal() {
   });
 }
 
+function hashTarget() {
+  const hash = location.hash;
+  if (!hash || hash === "#") return null;
+  try {
+    return document.querySelector(hash);
+  } catch {
+    return null;
+  }
+}
+
 function render({ scroll = true } = {}) {
-  const path = pathOf();
-  const view = viewFor(path);
-  document.title = view.title;
+  const path = pathOf(location.pathname);
+  const view = viewFor(path, { filter: writingFilter, clock: lagosNow() });
+  setMeta(view);
   app.innerHTML = view.html;
-  app.dataset.view = path.startsWith("/writing/") ? "essay" : path === "/writing" ? "writing" : "home";
+  app.dataset.view = path.startsWith("/writing/")
+    ? "essay"
+    : path === "/writing"
+      ? "writing"
+      : path === "/publications"
+        ? "publications"
+        : view.path === "/404"
+          ? "missing"
+          : "home";
   setNav(path);
   closeMenu();
-  const target = path === "/" ? document.querySelector(location.hash) : null;
+  const target = path === "/" ? hashTarget() : null;
   if (target) {
     requestAnimationFrame(() => {
       target.scrollIntoView({ behavior: "instant", block: "start" });
@@ -321,7 +159,7 @@ function go(url, { replace = false } = {}) {
   const next = new URL(url, location.origin);
   const same = next.pathname === location.pathname && next.hash === location.hash;
   if (same && next.hash) {
-    document.querySelector(next.hash)?.scrollIntoView({ behavior: "instant", block: "start" });
+    hashTarget()?.scrollIntoView({ behavior: "instant", block: "start" });
     spy();
     return;
   }
@@ -398,4 +236,5 @@ render();
 clockTimer = window.setInterval(() => {
   const clock = document.querySelector("[data-clock]");
   if (clock) clock.textContent = lagosNow();
-}, 30000);
+}, 1000);
+void clockTimer;
