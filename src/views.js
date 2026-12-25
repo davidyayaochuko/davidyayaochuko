@@ -42,21 +42,67 @@ function escapeAttr(value) {
     .replaceAll('"', "&quot;");
 }
 
-function item(entry) {
+function logoImg(logo, { className = "logo", eager = false } = {}) {
+  if (!logo) return "";
+  return `<img class="${className}${logo.tall ? " tall" : ""}" src="${logo.src}" alt="" width="${logo.width}" height="${logo.height}" ${eager ? "" : 'loading="lazy" '}decoding="async" />`;
+}
+
+function picture(image, sizes) {
+  return `
+          <picture>
+            <source srcset="${image.webp}" sizes="${sizes}" type="image/webp" />
+            <img src="${image.src}" alt="${escapeAttr(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async" />
+          </picture>`;
+}
+
+const ITEM_SIZES = "(max-width: 520px) calc(100vw - 40px), (max-width: 800px) 480px, 320px";
+const CARD_SIZES = "(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) 50vw, 484px";
+
+function itemBody(entry, heading) {
   const tags = (entry.tags || [])
     .map((tag) => `<span class="tag">${tag}</span>`)
     .join("");
   return `
-    <article class="item reveal">
       <div class="num">${entry.num}</div>
       <div>
         <div class="year">${entry.year}</div>
-        <h3>${entry.name}</h3>
+        ${heading}
         <p>${entry.body}</p>
         ${tags ? `<div class="tags">${tags}</div>` : ""}
         <p class="visit"><a href="${entry.href}" target="_blank" rel="noreferrer">${entry.label}</a></p>
-      </div>
+      </div>`;
+}
+
+function product(entry) {
+  return `
+    <article class="item reveal">
+      ${itemBody(entry, `<h3 class="with-logo">${logoImg(entry.logo, { className: "mark" })}${entry.name}</h3>`)}
+      <a class="frame" href="${entry.href}" target="_blank" rel="noreferrer">${picture(entry.image, ITEM_SIZES)}
+      </a>
     </article>`;
+}
+
+function teachingItem(entry) {
+  const visual = entry.image
+    ? `<div class="frame">${picture(entry.image, ITEM_SIZES)}
+      </div>`
+    : `<div class="frame frame-logo">${logoImg(entry.logo, { className: "org-logo" })}</div>`;
+  return `
+    <article class="item reveal">
+      ${itemBody(entry, `<h3>${entry.name}</h3>`)}
+      ${visual}
+    </article>`;
+}
+
+function featuredCard(entry) {
+  return `
+    <a class="card reveal" href="${entry.href}" target="_blank" rel="noreferrer">
+      <div class="frame">${picture(entry.image, CARD_SIZES)}
+      </div>
+      <div class="card-outlet">${logoImg(entry.logo)}<span>${entry.outlet}</span></div>
+      <h3>${entry.title}</h3>
+      <p class="card-type">${entry.type}</p>
+    </a>`;
 }
 
 function piece(entry, href, heading = "h3") {
@@ -74,7 +120,7 @@ function piece(entry, href, heading = "h3") {
     </a>`;
 }
 
-function publication(entry, heading = "h3") {
+function publication(entry, heading = "h3", eager = false) {
   return `
     <article class="piece pub reveal">
       <div>
@@ -82,6 +128,7 @@ function publication(entry, heading = "h3") {
         ${entry.also ? `<p class="pub-extra"><a href="${entry.also.href}" target="_blank" rel="noreferrer">${entry.also.label}</a></p>` : ""}
       </div>
       <div class="piece-meta">
+        ${logoImg(entry.logo, { eager })}
         <span>${entry.outlet}</span>
         <span>${entry.type}</span>
       </div>
@@ -171,20 +218,20 @@ export function home(clock = lagosNow()) {
         <section class="block" id="work">
           <h2>Three products in market</h2>
           <p class="sub">Each one is a constraint, not a feature list.</p>
-          ${products.map(item).join("")}
+          ${products.map(product).join("")}
         </section>
 
         <section class="block" id="teaching">
           <h2>Where I teach</h2>
           <p class="sub">Mentorship is part of the job, not a side hobby.</p>
-          ${teaching.map(item).join("")}
+          ${teaching.map(teachingItem).join("")}
         </section>
 
         <section class="block" id="featured">
           <h2>Featured in</h2>
           <p class="sub">Recent press and opinion.</p>
-          <div class="writing-list">
-            ${featured.map((entry) => publication(entry, "h3")).join("")}
+          <div class="cards">
+            ${featured.map(featuredCard).join("")}
           </div>
           <p class="more"><a href="/publications">All publications</a></p>
         </section>
@@ -295,6 +342,14 @@ export function publicationsIndex() {
             url: entry.href,
             publisher: { "@type": "Organization", name: entry.outlet },
           };
+          if (entry.image) {
+            article.image = {
+              "@type": "ImageObject",
+              url: `${SITE}${entry.image.src}`,
+              width: entry.image.width,
+              height: entry.image.height,
+            };
+          }
           if (authored) {
             article.author = { "@type": "Person", name: profile.name, url: SITE };
           }
@@ -312,7 +367,7 @@ export function publicationsIndex() {
         <h1>Press and published writing.</h1>
         <p class="lede">Features are written about me or the products I build. Opinion pieces and guides are written by me.</p>
         <div class="writing-list">
-          ${items.map((entry) => publication(entry, "h2")).join("")}
+          ${items.map((entry, index) => publication(entry, "h2", index < 2)).join("")}
         </div>
       </div>`,
   };
