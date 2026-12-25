@@ -44,7 +44,7 @@ function escapeAttr(value) {
 
 function logoImg(logo, { className = "logo", eager = false } = {}) {
   if (!logo) return "";
-  return `<img class="${className}${logo.tall ? " tall" : ""}" src="${logo.src}" alt="" width="${logo.width}" height="${logo.height}" ${eager ? "" : 'loading="lazy" '}decoding="async" />`;
+  return `<img class="${className}${logo.tall ? " tall" : ""}${logo.blend ? " blend" : ""}" src="${logo.src}" alt="" width="${logo.width}" height="${logo.height}" ${eager ? "" : 'loading="lazy" '}decoding="async" />`;
 }
 
 function picture(image, sizes) {

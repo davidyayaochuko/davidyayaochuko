@@ -321,11 +321,11 @@ export const publications = [
     outlet: "Vanguard",
     logo: { src: "/images/logos/vanguard.svg", width: 546, height: 118 },
     image: {
-      src: "/images/press/vanguard-810.jpg",
-      webp: "/images/press/vanguard-480.webp 480w, /images/press/vanguard-810.webp 810w",
-      alt: "David Ochuko Yaya in a white Bidoro cap and T-shirt, in front of a Bidoro banner",
-      width: 810,
-      height: 506,
+      src: "/images/press/vanguard-who-pays-first-960.jpg",
+      webp: "/images/press/vanguard-who-pays-first-480.webp 480w, /images/press/vanguard-who-pays-first-960.webp 960w",
+      alt: "Title card for the Vanguard feature on David Ochuko Yaya, Who pays first?",
+      width: 960,
+      height: 600,
     },
     type: "Feature",
     date: "23 December 2026",
@@ -336,7 +336,7 @@ export const publications = [
   {
     title: "Africa's honest online traders are paying for other people's dishonesty. We can change that, one city at a time",
     outlet: "Nigerian Tribune",
-    logo: { src: "/images/logos/nigerian-tribune.png", width: 300, height: 83 },
+    logo: { src: "/images/logos/nigerian-tribune.png", width: 300, height: 83, blend: true },
     image: {
       src: "/images/press/tribune-960.jpg",
       webp: "/images/press/tribune-480.webp 480w, /images/press/tribune-960.webp 960w",
@@ -380,7 +380,7 @@ export const publications = [
   {
     title: "Seven things to check in your bank statement before a visa officer, lender or landlord sees it",
     outlet: "Daily News",
-    logo: { src: "/images/logos/daily-news.png", width: 229, height: 192, tall: true },
+    logo: { src: "/images/logos/daily-news.png", width: 229, height: 192, tall: true, blend: true },
     type: "Guide",
     date: "23 December 2026",
     dateISO: "2026-12-23",
