@@ -17,6 +17,14 @@ export const products = [
     tags: ["Statement intelligence", "Reconciliation", "B2C + B2B API"],
     href: "https://spendprofile.app",
     label: "spendprofile.app",
+    logo: { src: "/images/logos/spendprofile.svg", width: 512, height: 512 },
+    image: {
+      src: "/images/products/spendprofile-960.jpg",
+      webp: "/images/products/spendprofile-480.webp 480w, /images/products/spendprofile-960.webp 960w",
+      alt: "Spendprofile home page, showing the four steps from PDF to proof",
+      width: 960,
+      height: 600,
+    },
   },
   {
     num: "02",
@@ -26,6 +34,14 @@ export const products = [
     tags: ["Escrow", "Verification", "www.bidoro.africa"],
     href: "https://www.bidoro.africa",
     label: "www.bidoro.africa",
+    logo: { src: "/images/logos/bidoro.png", width: 250, height: 250 },
+    image: {
+      src: "/images/products/bidoro-960.jpg",
+      webp: "/images/products/bidoro-480.webp 480w, /images/products/bidoro-960.webp 960w",
+      alt: "Bidoro home page",
+      width: 960,
+      height: 600,
+    },
   },
   {
     num: "03",
@@ -35,6 +51,14 @@ export const products = [
     tags: ["Agents", "Sourcing", "Delivery"],
     href: "https://ojarun.com",
     label: "ojarun.com",
+    logo: { src: "/images/logos/ojarun.png", width: 140, height: 140 },
+    image: {
+      src: "/images/products/ojarun-960.jpg",
+      webp: "/images/products/ojarun-480.webp 480w, /images/products/ojarun-960.webp 960w",
+      alt: "Ojarun home page",
+      width: 960,
+      height: 600,
+    },
   },
 ];
 
@@ -46,6 +70,7 @@ export const teaching = [
     body: "Tuition-free career acceleration across Africa. I mentor students through cloud computing and DevOps, consoles, cost guardrails, and the habit of deleting what you created.",
     href: "https://www.thriveafrica.co/",
     label: "thriveafrica.co",
+    logo: { src: "/images/logos/thrive-africa.png", width: 522, height: 172 },
   },
   {
     num: "02",
@@ -54,6 +79,7 @@ export const teaching = [
     body: "A mentorship community built on collaboration, access, respect, and empowerment. I helped shape the cloud and DevOps path, curriculum, cohorts, and the handoff from learner to mentor.",
     href: "https://learn.mequest.org/",
     label: "learn.mequest.org",
+    logo: { src: "/images/logos/mequest.png", width: 800, height: 183 },
   },
   {
     num: "03",
@@ -62,6 +88,7 @@ export const teaching = [
     body: "Grow. Build. Get unstuck. Not one guide, people guiding each other. A home for builders who need a room, not another lonely tutorial tab.",
     href: "https://thedevguide99.com/",
     label: "thedevguide99.com",
+    logo: { src: "/images/logos/dev-guide-99.png", width: 580, height: 80 },
   },
   {
     num: "04",
@@ -70,6 +97,13 @@ export const teaching = [
     body: "Practice exams with immediate feedback for the cohorts I teach. Built so a student can find the gap before exam day, not after.",
     href: "https://aws-cloud-practitioner-quiz.netlify.app",
     label: "aws-cloud-practitioner-quiz.netlify.app",
+    image: {
+      src: "/images/teaching/aws-quiz-960.jpg",
+      webp: "/images/teaching/aws-quiz-480.webp 480w, /images/teaching/aws-quiz-960.webp 960w",
+      alt: "AWS Cloud Practitioner quiz home page",
+      width: 960,
+      height: 600,
+    },
   },
 ];
 
@@ -285,6 +319,14 @@ export const publications = [
   {
     title: "Who pays first? The Lagos engineer tackling Africa's online shopping trust problem, starting with Nigeria",
     outlet: "Vanguard",
+    logo: { src: "/images/logos/vanguard.svg", width: 546, height: 118 },
+    image: {
+      src: "/images/press/vanguard-who-pays-first-960.jpg",
+      webp: "/images/press/vanguard-who-pays-first-480.webp 480w, /images/press/vanguard-who-pays-first-960.webp 960w",
+      alt: "Title card for the Vanguard feature on David Ochuko Yaya, Who pays first?",
+      width: 960,
+      height: 600,
+    },
     type: "Feature",
     date: "23 December 2026",
     dateISO: "2026-12-23",
@@ -294,6 +336,14 @@ export const publications = [
   {
     title: "Africa's honest online traders are paying for other people's dishonesty. We can change that, one city at a time",
     outlet: "Nigerian Tribune",
+    logo: { src: "/images/logos/nigerian-tribune.png", width: 300, height: 83, blend: true },
+    image: {
+      src: "/images/press/tribune-960.jpg",
+      webp: "/images/press/tribune-480.webp 480w, /images/press/tribune-960.webp 960w",
+      alt: "Title card for David Ochuko Yaya's opinion piece in Nigerian Tribune, with his portrait",
+      width: 960,
+      height: 600,
+    },
     type: "Opinion",
     date: "23 December 2026",
     dateISO: "2026-12-23",
@@ -330,6 +380,7 @@ export const publications = [
   {
     title: "Seven things to check in your bank statement before a visa officer, lender or landlord sees it",
     outlet: "Daily News",
+    logo: { src: "/images/logos/daily-news.png", width: 229, height: 192, tall: true, blend: true },
     type: "Guide",
     date: "23 December 2026",
     dateISO: "2026-12-23",

@@ -202,7 +202,7 @@ h1 {
 
 .item {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 72px minmax(0, 1fr) 320px;
   gap: 8px 16px;
   padding: 22px 12px;
   margin: 0 -12px;
@@ -212,6 +212,54 @@ h1 {
 .item:hover { background: rgba(255, 255, 255, 0.45); }
 .item h3 { margin: 0 0 6px; font-size: 26px; }
 .item p { margin: 0 0 10px; }
+.item .frame { align-self: start; margin: 4px 0 0 20px; }
+.with-logo { display: flex; align-items: center; gap: 10px; }
+.mark { width: 28px; height: 28px; flex: none; }
+.frame {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+.frame picture, .frame picture img { display: block; width: 100%; height: 100%; }
+.frame picture img { object-fit: cover; object-position: top; }
+a.frame { transition: border-color 0.2s ease; }
+a.frame:hover, .card:hover .frame { border-color: var(--accent); }
+.frame-logo { display: grid; place-items: center; }
+.org-logo { width: 62%; height: auto; }
+.logo { display: block; width: auto; height: 24px; }
+.logo.tall { height: 32px; }
+.logo.blend { mix-blend-mode: multiply; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+  margin-top: 24px;
+}
+/* Paper background gives .blend logos something to multiply with during the reveal animation. */
+.card { display: block; color: inherit; text-decoration: none; background: var(--paper); }
+.card-outlet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+  margin: 18px 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.card h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.card:hover h3 { color: var(--accent); }
+.card-type { margin: 0; color: var(--muted); font-size: 13px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .tag {
   font-size: 12px;
@@ -262,6 +310,7 @@ h1 {
   border-top: 1px solid var(--line);
   transition: background 0.2s ease;
 }
+.pub { background: var(--paper); }
 .piece:hover { background: rgba(255, 255, 255, 0.55); }
 .piece:hover h2,
 .piece:hover h3 { color: var(--accent); }
@@ -278,8 +327,10 @@ h1 {
   font-size: 13px;
   text-align: right;
   display: grid;
+  justify-items: end;
   gap: 4px;
 }
+.piece-meta .logo { margin-bottom: 4px; }
 .more { margin-top: 18px; }
 .empty { color: var(--muted); }
 
@@ -365,7 +416,8 @@ footer.site {
   .talk { margin-top: 56px; }
   .talk h2 { font-size: 34px; }
   .item, .timeline li, .piece { grid-template-columns: 1fr; margin-inline: 0; padding-inline: 0; }
-  .piece-meta { text-align: left; margin-top: 8px; }
+  .piece-meta { text-align: left; justify-items: start; margin-top: 8px; }
+  .item .frame { width: 100%; max-width: 480px; margin: 8px 0 4px; }
   .nav { padding: 14px 16px; }
   .nav-brand { font-size: 16px; }
   .nav-toggle { display: inline-flex; }
@@ -390,8 +442,12 @@ footer.site {
   .essay-nav { flex-direction: column; }
 }
 
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal.in { animation: none; }
-  .item, .piece, .role { transition: none; }
+  .item, .piece, .role, a.frame { transition: none; }
 }
