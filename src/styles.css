@@ -1,11 +1,87 @@
+/* Self-hosted subsets, licences in public/fonts. Rename a font file if its contents change: it is cached for a year. */
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-500-600.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-500-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* System fonts resized to match, so text does not jump when the web fonts arrive.
+   Newsreader gets wider at large sizes, so the desktop h1 has its own pair. */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia");
+  size-adjust: 95.3%;
+  ascent-override: 77.12%;
+  descent-override: 27.81%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback Android";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  size-adjust: 88.4%;
+  ascent-override: 83.14%;
+  descent-override: 29.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Display Fallback";
+  src: local("Georgia");
+  size-adjust: 101.3%;
+  ascent-override: 72.56%;
+  descent-override: 26.16%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Display Fallback Android";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  size-adjust: 94.0%;
+  ascent-override: 78.19%;
+  descent-override: 28.19%;
+  line-gap-override: 0%;
+}
+/* Outfit has no naira sign or arrow. The range leaves those to the system font, as before. */
+@font-face {
+  font-family: "Outfit Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 99.1%;
+  ascent-override: 100.91%;
+  descent-override: 26.24%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-20A5, U+20A7-2196;
+}
+@font-face {
+  font-family: "Outfit Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 100.7%;
+  ascent-override: 99.30%;
+  descent-override: 25.82%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-20A5, U+20A7-2196;
+}
+
 :root {
   --paper: #f3efe6;
   --ink: #161410;
   --muted: #5e584f;
   --line: #ddd6c8;
   --accent: #1b4332;
-  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --sans: "Outfit", "Avenir Next", sans-serif;
+  --serif: "Newsreader", "Newsreader Fallback", "Newsreader Fallback Android", "Iowan Old Style", Georgia, serif;
+  --sans: "Outfit", "Outfit Fallback", "Outfit Fallback Android", "Avenir Next", sans-serif;
   --max: 720px;
   --wide: 1040px;
 }
@@ -397,6 +473,10 @@ footer.site {
 @keyframes rise {
   from { transform: translateY(8px); }
   to { transform: none; }
+}
+
+@media (min-width: 801px) {
+  h1 { font-family: "Newsreader", "Newsreader Display Fallback", "Newsreader Display Fallback Android", "Iowan Old Style", Georgia, serif; }
 }
 
 @media (max-width: 800px) {
