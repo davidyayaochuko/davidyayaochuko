@@ -1,7 +1,9 @@
 import {
   SITE,
+  community,
   essays,
   homeWriting,
+  openSource,
   products,
   profile,
   sortedPublications,
@@ -62,6 +64,10 @@ function itemBody(entry, heading) {
   const tags = (entry.tags || [])
     .map((tag) => `<span class="tag">${tag}</span>`)
     .join("");
+  const links = [entry, entry.also]
+    .filter((link) => link?.href)
+    .map((link) => `<a href="${link.href}" target="_blank" rel="noreferrer">${link.label}</a>`)
+    .join("");
   return `
       <div class="num">${entry.num}</div>
       <div>
@@ -69,24 +75,31 @@ function itemBody(entry, heading) {
         ${heading}
         <p>${entry.body}</p>
         ${tags ? `<div class="tags">${tags}</div>` : ""}
-        <p class="visit"><a href="${entry.href}" target="_blank" rel="noreferrer">${entry.label}</a></p>
+        ${links ? `<p class="visit">${links}</p>` : ""}
       </div>`;
 }
 
-function product(entry) {
+function linkedItem(entry) {
+  const mark = logoImg(entry.logo, { className: "mark" });
+  const visual = entry.image
+    ? `<a class="frame" href="${entry.href}" target="_blank" rel="noreferrer">${picture(entry.image, ITEM_SIZES)}
+      </a>`
+    : "";
   return `
     <article class="item reveal">
-      ${itemBody(entry, `<h3 class="with-logo">${logoImg(entry.logo, { className: "mark" })}${entry.name}</h3>`)}
-      <a class="frame" href="${entry.href}" target="_blank" rel="noreferrer">${picture(entry.image, ITEM_SIZES)}
-      </a>
+      ${itemBody(entry, `<h3${mark ? ' class="with-logo"' : ""}>${mark}${entry.name}</h3>`)}
+      ${visual}
     </article>`;
 }
 
-function teachingItem(entry) {
-  const visual = entry.image
-    ? `<div class="frame">${picture(entry.image, ITEM_SIZES)}
-      </div>`
-    : `<div class="frame frame-logo">${logoImg(entry.logo, { className: "org-logo" })}</div>`;
+function groupItem(entry) {
+  let visual = "";
+  if (entry.image) {
+    visual = `<div class="frame">${picture(entry.image, ITEM_SIZES)}
+      </div>`;
+  } else if (entry.logo) {
+    visual = `<div class="frame frame-logo">${logoImg(entry.logo, { className: "org-logo" })}</div>`;
+  }
   return `
     <article class="item reveal">
       ${itemBody(entry, `<h3>${entry.name}</h3>`)}
@@ -176,6 +189,21 @@ export function home(clock = lagosNow()) {
         name: profile.name,
         url: SITE,
       },
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        name: "Funke",
+        description: "A self-hosted personal assistant that runs on your own computer.",
+        url: "https://github.com/davidyayaochuko/vaforyou",
+        codeRepository: "https://github.com/davidyayaochuko/vaforyou",
+        license: "https://opensource.org/license/mit",
+        programmingLanguage: "TypeScript",
+        isBasedOn: "https://github.com/zackfounder/social-media-automation-agent",
+        contributor: [
+          { "@type": "Person", name: "Yusuf Ibrahim" },
+          { "@type": "Person", name: profile.name, url: SITE },
+        ],
+      },
     ],
     html: `
       <div class="wrap wide">
@@ -218,13 +246,25 @@ export function home(clock = lagosNow()) {
         <section class="block" id="work">
           <h2>Three products in market</h2>
           <p class="sub">Each one is a constraint, not a feature list.</p>
-          ${products.map(product).join("")}
+          ${products.map(linkedItem).join("")}
+        </section>
+
+        <section class="block" id="open-source">
+          <h2>Open source</h2>
+          <p class="sub">Work anyone can run, read and improve.</p>
+          ${openSource.map(linkedItem).join("")}
         </section>
 
         <section class="block" id="teaching">
           <h2>Where I teach</h2>
           <p class="sub">Mentorship is part of the job, not a side hobby.</p>
-          ${teaching.map(teachingItem).join("")}
+          ${teaching.map(groupItem).join("")}
+        </section>
+
+        <section class="block" id="community">
+          <h2>Community</h2>
+          <p class="sub">Rooms where people grow together.</p>
+          ${community.map(groupItem).join("")}
         </section>
 
         <section class="block" id="featured">
