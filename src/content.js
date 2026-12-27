@@ -62,6 +62,29 @@ export const products = [
   },
 ];
 
+export const openSource = [
+  {
+    num: "01",
+    year: "Self-hosted AI assistant, Co-builder",
+    name: "Funke",
+    body: "A personal assistant that runs on your own computer. Chat or talk to it, keep your calendar, reminders and follow-ups in one place, and draft posts for LinkedIn, X and Bluesky. Nothing is posted until you approve the exact final text. Built with Yusuf Ibrahim, on top of Zack Guerrand's open-source <a href=\"https://github.com/zackfounder/social-media-automation-agent\" target=\"_blank\" rel=\"noreferrer\">social-media-automation-agent</a>.",
+    tags: ["Open source", "MIT license", "Self-hosted"],
+    href: "https://github.com/davidyayaochuko/vaforyou",
+    label: "View Funke on GitHub",
+    also: {
+      label: "Read the launch post",
+      href: "https://www.linkedin.com/posts/davidochukoyaya_opensource-virtualassistant-selfhosted-share-7520822221980729344-6Pi2/",
+    },
+    image: {
+      src: "/images/open-source/funke-960.jpg",
+      webp: "/images/open-source/funke-480.webp 480w, /images/open-source/funke-960.webp 960w",
+      alt: "Funke home screen, with sample data",
+      width: 960,
+      height: 600,
+    },
+  },
+];
+
 export const teaching = [
   {
     num: "01",
@@ -83,15 +106,6 @@ export const teaching = [
   },
   {
     num: "03",
-    year: "Community I built",
-    name: "The Dev Guide 99",
-    body: "Grow. Build. Get unstuck. Not one guide, people guiding each other. A home for builders who need a room, not another lonely tutorial tab.",
-    href: "https://thedevguide99.com/",
-    label: "thedevguide99.com",
-    logo: { src: "/images/logos/dev-guide-99.png", width: 580, height: 80 },
-  },
-  {
-    num: "04",
     year: "Teaching tool, Thrive Africa",
     name: "AWS Cloud Practitioner quiz",
     body: "Practice exams with immediate feedback for the cohorts I teach. Built so a student can find the gap before exam day, not after.",
@@ -104,6 +118,24 @@ export const teaching = [
       width: 960,
       height: 600,
     },
+  },
+];
+
+export const community = [
+  {
+    num: "01",
+    year: "Community I built",
+    name: "The Dev Guide 99",
+    body: "Grow. Build. Get unstuck. Not one guide, people guiding each other. A home for builders who need a room, not another lonely tutorial tab.",
+    href: "https://thedevguide99.com/",
+    label: "thedevguide99.com",
+    logo: { src: "/images/logos/dev-guide-99.png", width: 580, height: 80 },
+  },
+  {
+    num: "02",
+    year: "Member and guest speaker",
+    name: "Classic Minds Community",
+    body: "A community built around intellectual development, personal excellence and continuous growth. In December 2026 I spoke to members on Intention to Action: Your 2027 Execution Blueprint.",
   },
 ];
 

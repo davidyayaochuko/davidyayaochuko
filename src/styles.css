@@ -100,7 +100,7 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 a:hover { color: var(--ink); }
 img { max-width: 100%; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-#work, #teaching, #talk, #notes, #path, #skills, #featured { scroll-margin-top: 88px; }
+#work, #open-source, #teaching, #community, #talk, #notes, #path, #skills, #featured { scroll-margin-top: 88px; }
 
 .progress {
   position: fixed;
@@ -134,7 +134,7 @@ img { max-width: 100%; }
   text-decoration: none;
   font-size: 18px;
 }
-.nav-links { display: flex; gap: 18px; font-size: 14px; }
+.nav-links { display: flex; gap: 18px; font-size: 14px; white-space: nowrap; }
 .nav-links a {
   color: var(--ink);
   text-decoration: none;
@@ -346,7 +346,7 @@ a.frame:hover, .card:hover .frame { border-color: var(--accent); }
   color: var(--muted);
 }
 .year { color: var(--muted); font-size: 13px; }
-.visit { margin-bottom: 0; }
+.visit { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 0; }
 .visit a::after { content: " ↗"; }
 
 .filters {

@@ -4,6 +4,8 @@ const app = document.querySelector("#app");
 const progress = document.querySelector("#progress");
 const navToggle = document.querySelector(".nav-toggle");
 
+const HOME_SECTIONS = ["work", "open-source", "teaching", "community", "skills", "talk"];
+
 let writingFilter = "all";
 let clockTimer = 0;
 
@@ -68,7 +70,7 @@ function setNav(path) {
     let current = false;
     if (path.startsWith("/writing")) current = key === "writing";
     else if (path.startsWith("/publications")) current = key === "publications";
-    else if (path === "/" && (hash === "work" || hash === "teaching" || hash === "skills" || hash === "talk")) current = key === hash;
+    else if (path === "/" && HOME_SECTIONS.includes(hash)) current = key === hash;
     if (current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
@@ -76,7 +78,7 @@ function setNav(path) {
 
 function spy() {
   if (pathOf(location.pathname) !== "/") return;
-  const sections = ["work", "teaching", "skills", "talk"]
+  const sections = HOME_SECTIONS
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const line = 120;
