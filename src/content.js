@@ -97,15 +97,6 @@ export const teaching = [
   },
   {
     num: "02",
-    year: "Pioneering team, Lead mentor, since 2023",
-    name: "MEQuest",
-    body: "A mentorship community built on collaboration, access, respect, and empowerment. I helped shape the cloud and DevOps path, curriculum, cohorts, and the handoff from learner to mentor.",
-    href: "https://learn.mequest.org/",
-    label: "learn.mequest.org",
-    logo: { src: "/images/logos/mequest.png", width: 800, height: 183 },
-  },
-  {
-    num: "03",
     year: "Teaching tool, Thrive Africa",
     name: "AWS Cloud Practitioner quiz",
     body: "Practice exams with immediate feedback for the cohorts I teach. Built so a student can find the gap before exam day, not after.",
@@ -133,6 +124,34 @@ export const community = [
   },
   {
     num: "02",
+    year: "Pioneering team, Lead mentor, since 2023",
+    name: "MEQuest",
+    body: "A mentorship community built on collaboration, access, respect, and empowerment. I helped shape the cloud and DevOps path, curriculum, cohorts, and the handoff from learner to mentor.",
+    href: "https://learn.mequest.org/",
+    label: "learn.mequest.org",
+    logo: { src: "/images/logos/mequest.png", width: 800, height: 183 },
+  },
+  {
+    num: "03",
+    year: "Community member, former cloud computing tutor",
+    name: "RhemaPath Pathway College",
+    body: "A training community for people building careers in tech. I joined as a cloud computing tutor in January 2026, and in March 2026 I was the guest on their live session, How to access international remote opportunities. I am still an active member of the community.",
+    href: "https://www.rhemapath.com/",
+    label: "rhemapath.com",
+    also: [
+      {
+        label: "Meet the tutor",
+        href: "https://www.linkedin.com/posts/rpc-meetourtutor-cloudcomputing-share-7419805586827038720-wjgQ/",
+      },
+      {
+        label: "Live session",
+        href: "https://www.linkedin.com/posts/rpclive-remotejobs-workfromanywhere-share-7440797684304789504-qm1A/",
+      },
+    ],
+    logo: { src: "/images/logos/rhemapath.png", width: 512, height: 331 },
+  },
+  {
+    num: "04",
     year: "Member and guest speaker",
     name: "Classic Minds Community",
     body: "A community built around intellectual development, personal excellence and continuous growth. In December 2026 I spoke to members on Intention to Action: Your 2027 Execution Blueprint.",

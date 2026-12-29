@@ -64,7 +64,8 @@ function itemBody(entry, heading) {
   const tags = (entry.tags || [])
     .map((tag) => `<span class="tag">${tag}</span>`)
     .join("");
-  const links = [entry, entry.also]
+  const extra = Array.isArray(entry.also) ? entry.also : [entry.also];
+  const links = [entry, ...extra]
     .filter((link) => link?.href)
     .map((link) => `<a href="${link.href}" target="_blank" rel="noreferrer">${link.label}</a>`)
     .join("");
