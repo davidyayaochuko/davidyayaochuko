@@ -195,7 +195,7 @@ h1 {
   font-size: 14px;
 }
 
-.portrait { margin: 0; }
+.portrait { margin: 0; width: 100%; }
 .portrait img,
 .portrait picture {
   display: block;
@@ -485,7 +485,7 @@ footer.site {
   .kicker { letter-spacing: 0.1em; line-height: 1.6; overflow-wrap: anywhere; }
   .wrap { padding: 32px 20px 72px; }
   .hero { grid-template-columns: 1fr; gap: 22px; align-items: start; }
-  .portrait { max-width: min(220px, 64vw); margin: 0 auto; order: -1; }
+  .portrait { width: min(220px, 64vw); max-width: min(220px, 64vw); margin: 0 auto; order: -1; }
   .skills { grid-template-columns: repeat(3, 1fr); gap: 2px; }
   .skill { min-height: 92px; padding: 12px 4px; }
   .talk a[href^="mailto"] { overflow-wrap: anywhere; }
